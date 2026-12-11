@@ -76,13 +76,16 @@ it('does nothing when tracing is off', function (): void {
 it('sends metrics every ten seconds, not on every pass', function (): void {
     $exporter = new MetricsInMemoryExporter();
     $meters = MeterProvider::builder()->addReader(new ExportingReader($exporter))->build();
-    $meters->getMeter('test')->createCounter('ingest.requests')->add(1);
+    $requests = $meters->getMeter('test')->createCounter('ingest.requests');
     $clock = 0;
     $flush = new TelemetryFlush(new NoopTracerProvider(), $meters, static function () use (&$clock): int {
         return $clock;
     });
 
+    $requests->add(1);
     $flush->flushIfDue();
+    // Delta temporality: a pass with no new data points exports nothing, so traffic goes on between passes.
+    $requests->add(1);
     $clock += TelemetryFlush::METRIC_INTERVAL_NANOSECONDS - 1;
     $flush->flushIfDue();
 
