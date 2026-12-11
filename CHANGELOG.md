@@ -17,6 +17,8 @@ API or the webhook payloads.
   is removed. Dependabot alerts and the weekly `composer audit` run report a
   vulnerable version, and the update is made by hand (ADR-0022, "Updating
   dependencies" in `CONTRIBUTING.md`).
+- The CI workflow can be started by hand (`workflow_dispatch`), so a commit on
+  `main` whose push started no run can still get the green run a release needs.
 - All Composer packages are updated within the constraints in `composer.json`,
   among them Laravel 13.46, Filament 4.17, Octane 2.27, Horizon 5.52, Symfony
   8.2, Guzzle 8.7, OpenTelemetry API 1.13, Larastan 3.16 and Rector 2.9.
