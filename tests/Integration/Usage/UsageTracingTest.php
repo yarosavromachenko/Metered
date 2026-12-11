@@ -8,6 +8,7 @@ use Metered\Tenancy\Domain\Scope;
 use Metered\Usage\Infrastructure\Redis\StreamConsumer;
 use Metered\Usage\Infrastructure\Redis\StreamEnvelope;
 use OpenTelemetry\API\Trace\SpanKind;
+use OpenTelemetry\SDK\Trace\LinkInterface;
 
 use function Pest\Laravel\postJson;
 
@@ -112,7 +113,7 @@ it('links the batch write to every request whose events it wrote', function (): 
     expect($requests)->toHaveCount(2)
         ->and($batch)->not->toBeNull();
 
-    $linked = array_map(static fn($link): string => $link->getSpanContext()->getSpanId(), $batch?->getLinks() ?? []);
+    $linked = array_map(static fn(LinkInterface $link): string => $link->getSpanContext()->getSpanId(), $batch?->getLinks() ?? []);
 
     // Its own trace, not a child of either request: one write, many causes.
     expect($batch?->getParentContext()->isValid())->toBeFalse()

@@ -46,8 +46,8 @@ function usageRedisWith(array $variables): array
         putenv($name);
     }
 
-    foreach ($variables as $name => $value) {
-        $_SERVER[$name] = $_ENV[$name] = $value;
+    foreach ($variables as $variableName => $value) {
+        $_SERVER[$variableName] = $_ENV[$variableName] = $value;
     }
 
     try {
