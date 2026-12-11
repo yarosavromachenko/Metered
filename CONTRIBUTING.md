@@ -71,6 +71,17 @@ A release is a tag on `main`; CI does the rest.
 Justify it in the PR description: what it replaces, what it costs, why writing it
 by hand is worse. Architectural dependencies also need an ADR.
 
+## Updating dependencies
+
+There are no automatic update pull requests ([ADR-0022](docs/adr/0022-manual-dependency-updates.md)).
+Update when a Dependabot alert or the weekly `Dependency audit` run reports an
+advisory, or when a release needs a newer version:
+
+1. On the release branch, `composer update` (within the constraints in
+   `composer.json`; a new major version is its own piece of work).
+2. `composer audit --locked` is clean and `make check` passes.
+3. Name the security fixes in the changelog under "Security".
+
 ## Code style
 
 See [`docs/engineering-guidelines.md`](docs/engineering-guidelines.md). Short
