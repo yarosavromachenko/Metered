@@ -5,6 +5,32 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the
 public API is the HTTP API under `/api/v1` and the webhook payloads.
 
+## [1.1.5] - Unreleased
+
+Maintenance: dependencies are brought up to date within their current major
+versions and are updated by hand from now on. No migration and no change to the
+API or the webhook payloads.
+
+### Changed
+
+- Dependabot no longer opens version-update pull requests: `.github/dependabot.yml`
+  is removed. Dependabot alerts and the weekly `composer audit` run report a
+  vulnerable version, and the update is made by hand (ADR-0022, "Updating
+  dependencies" in `CONTRIBUTING.md`).
+- All Composer packages are updated within the constraints in `composer.json`,
+  among them Laravel 13.46, Filament 4.17, Octane 2.27, Horizon 5.52, Symfony
+  8.2, Guzzle 8.7, OpenTelemetry API 1.13, Larastan 3.16 and Rector 2.9.
+
+### Security
+
+- `composer audit --locked` reports no advisories. The update fixes the
+  advisories published since 1.1.4 in `laravel/framework` (two of them high:
+  CVE-2026-142610 and CVE-2026-142612, resource exhaustion through numeric
+  validation and crafted JSON bodies), `filament/*`, `symfony/http-kernel`
+  (high, CVE-2026-133743), `symfony/mailer`, `symfony/routing`,
+  `symfony/html-sanitizer`, `guzzlehttp/guzzle`, `league/commonmark`,
+  `league/csv` and `nesbot/carbon`.
+
 ## [1.1.4] - 2026-11-05
 
 Maintenance: the relay survives a database outage, one alert gap is closed,

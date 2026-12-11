@@ -46,8 +46,8 @@ function usageRedisWith(array $variables): array
         putenv($name);
     }
 
-    foreach ($variables as $name => $value) {
-        $_SERVER[$name] = $_ENV[$name] = $value;
+    foreach ($variables as $variableName => $value) {
+        $_SERVER[$variableName] = $_ENV[$variableName] = $value;
     }
 
     try {
@@ -56,16 +56,16 @@ function usageRedisWith(array $variables): array
 
         return $database['redis']['usage'];
     } finally {
-        foreach ($saved as $name => [$server, $env, $process]) {
-            unset($_SERVER[$name], $_ENV[$name]);
-            putenv($process === null ? $name : $name . '=' . $process);
+        foreach ($saved as $variable => [$server, $env, $process]) {
+            unset($_SERVER[$variable], $_ENV[$variable]);
+            putenv($process === null ? $variable : $variable . '=' . $process);
 
             if ($server !== null) {
-                $_SERVER[$name] = $server;
+                $_SERVER[$variable] = $server;
             }
 
             if ($env !== null) {
-                $_ENV[$name] = $env;
+                $_ENV[$variable] = $env;
             }
         }
     }

@@ -221,7 +221,7 @@ it('reports ingestion health on the dashboard', function (): void {
 it('puts the widget on the dashboard where an operator will see it', function (): void {
     signedInOn();
 
-    expect(Filament::getPanel('admin')->getWidgets())->toContain(IngestionHealth::class);
+    expect(Filament::getPanel('admin')?->getWidgets())->toContain(IngestionHealth::class);
 
     get('/admin')->assertOk();
 });

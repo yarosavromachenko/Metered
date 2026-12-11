@@ -23,8 +23,6 @@ return RectorConfig::configure()
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,
         SetList::TYPE_DECLARATION,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
     ])
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
     ->withPhpSets(php84: true);

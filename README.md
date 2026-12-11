@@ -175,7 +175,7 @@ configurations beside it.
 | Coverage | ≥ 85% on `src/`, ≥ 90% on `Domain` |
 | Mutation | Pest's mutation testing on the five `Domain` layers: score ≥ 85 |
 | Alerts | `promtool` config check and rule unit tests, `amtool` config check (`make alerts-test`) |
-| Security | Trivy (filesystem + image); `composer audit` weekly and as a warning on pull requests ([ADR-0021](docs/adr/0021-advisory-audit-schedule.md)) |
+| Security | Trivy (filesystem + image); `composer audit` weekly and as a warning on pull requests ([ADR-0021](docs/adr/0021-advisory-audit-schedule.md)); updates by hand, no Dependabot version updates ([ADR-0022](docs/adr/0022-manual-dependency-updates.md)) |
 
 Thresholds are never lowered to make a build pass — see
 [`docs/engineering-guidelines.md`](docs/engineering-guidelines.md).

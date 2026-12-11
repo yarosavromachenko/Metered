@@ -87,7 +87,7 @@ final readonly class TraceRequest
             $first = $values[0] ?? null;
 
             if (is_string($first)) {
-                $headers[$name] = $first;
+                $headers[(string) $name] = $first;
             }
         }
 

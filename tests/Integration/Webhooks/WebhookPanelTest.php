@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Filament\Actions\Action;
+use Filament\Notifications\NotificationMailbox;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -80,7 +81,9 @@ it('registers, edits, rotates and removes an endpoint from the panel, showing ea
     $project = PanelSession::signIn('acme', Role::Admin);
 
     RegisterEndpointAction::run(['url' => 'https://hooks.example.com/in', 'description' => 'Sync', 'events' => ['invoice.paid']]);
-    $notifications = session('filament.notifications', []);
+    $mailbox = app(NotificationMailbox::class);
+    $mailbox->flush();
+    $notifications = $mailbox->pull();
     $row = WebhookEndpoint::query()->firstOrFail();
 
     EditEndpointAction::run($row->id, ['url' => 'https://hooks.example.com/v2', 'description' => '', 'events' => ['invoice.voided'], 'enabled' => false]);
@@ -88,7 +91,7 @@ it('registers, edits, rotates and removes an endpoint from the panel, showing ea
     $stored = app(EndpointRepository::class)->find($project->tenant(), Uuid::fromString($row->id));
     RemoveEndpointAction::run($row->id);
 
-    $bodies = array_map(static fn(mixed $n): string => is_array($n) && is_string($n['body'] ?? null) ? $n['body'] : '', is_array($notifications) ? $notifications : []);
+    $bodies = array_map(static fn(array $n): string => is_string($n['body'] ?? null) ? $n['body'] : '', $notifications);
 
     expect(array_values(array_filter($bodies, static fn(string $b): bool => str_starts_with($b, 'whsec_'))))->toHaveCount(1)
         ->and($stored?->url->value)->toBe('https://hooks.example.com/v2')
